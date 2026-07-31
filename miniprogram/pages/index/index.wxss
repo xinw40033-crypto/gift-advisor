@@ -1,0 +1,139 @@
+.home-screen {
+  min-height: calc(100vh - 28rpx);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding-bottom: calc(136rpx + env(safe-area-inset-bottom));
+}
+
+.hero {
+  padding: 28rpx 30rpx;
+}
+
+.hero-title {
+  margin-top: 12rpx;
+  font-size: calc(42rpx * var(--font-scale, 1));
+  line-height: 1.24;
+  font-weight: 600;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  color: var(--muted);
+  font-size: calc(24rpx * var(--font-scale, 1));
+  line-height: 1.68;
+}
+
+.composer {
+  padding: 24rpx;
+}
+
+.picker-block + .picker-block {
+  margin-top: 18rpx;
+}
+
+.picker-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.section-title {
+  margin-top: 6rpx;
+  font-size: calc(29rpx * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.state-grid,
+.need-grid {
+  gap: 12rpx;
+}
+
+.state-pill {
+  width: calc(33.333% - 8rpx);
+  min-height: 76rpx;
+  padding: 18rpx 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.need-pill {
+  width: calc(25% - 9rpx);
+  min-height: 76rpx;
+  padding: 18rpx 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.state-pill .chip-title,
+.need-pill .chip-title {
+  font-size: calc(24rpx * var(--font-scale, 1));
+  text-align: center;
+  line-height: 1.28;
+}
+
+.selection-note {
+  min-height: 56rpx;
+  margin-top: 12rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 250, 241, 0.68);
+  border: 1rpx solid rgba(82, 62, 37, 0.08);
+  font-size: calc(22rpx * var(--font-scale, 1));
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.inline-divider {
+  height: 1rpx;
+  margin: 18rpx 0;
+  background: var(--line);
+}
+
+.bottom-ribbon {
+  display: block;
+}
+
+.preview-ribbon {
+  display: block;
+  padding: 22rpx 24rpx;
+}
+
+.preview-text {
+  font-size: calc(22rpx * var(--font-scale, 1));
+  line-height: 1.68;
+  color: var(--muted);
+  text-align: center;
+}
+
+.action-zone {
+  margin-top: auto;
+  padding-bottom: 8rpx;
+}
+
+.gen-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  line-height: 1;
+  padding: 0;
+  font-size: calc(30rpx * var(--font-scale, 1));
+  letter-spacing: 2rpx;
+  text-align: center;
+  background: var(--primary);
+  box-shadow: 0 16rpx 30rpx rgba(95, 116, 85, 0.22);
+}
+
+.tip {
+  margin-top: 12rpx;
+  text-align: center;
+  color: var(--muted);
+  font-size: calc(22rpx * var(--font-scale, 1));
+  line-height: 1.6;
+}

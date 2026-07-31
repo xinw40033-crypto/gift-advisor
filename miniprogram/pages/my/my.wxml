@@ -1,0 +1,25 @@
+<view class="page-pad page-bottom-space {{fontClass}}">
+  <view class="header paper-card">
+    <view class="section-label">MY CLIPPINGS</view>
+    <view class="hello">把那些让你心里一松的话，留在这里</view>
+    <view class="sub">当你又被压力裹住、把世界看窄了，就回来翻一翻。像翻一本随手能救急的小册子，提醒自己还有别的角度。</view>
+  </view>
+
+  <view class="sec-title">我的摘录<text class="sec-count" wx:if="{{favorites.length}}">{{favorites.length}}</text></view>
+  <view wx:if="{{favorites.length === 0}}" class="empty paper-card">
+    <view class="empty-title">这里还没有内容</view>
+    <view class="empty-sub">下次看到一句让你心里一松、视野一宽的话，就把它收进来。</view>
+  </view>
+  <view wx:else class="list">
+    <view class="item paper-card" wx:for="{{favorites}}" wx:key="id">
+      <view class="meta">{{item.stateName}} / {{item.needName}}</view>
+      <view class="quote">{{item.quote}}</view>
+      <view class="author">{{item.author}}</view>
+      <view class="insight">{{item.insight}}</view>
+      <view class="action">{{item.action}}</view>
+      <button class="remove-btn" hover-class="remove-btn-hover" data-id="{{item.id}}" bindtap="removeItem">移除</button>
+    </view>
+  </view>
+
+  <font-fab bind:change="onFontChange" />
+</view>

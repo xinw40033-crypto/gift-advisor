@@ -1,0 +1,140 @@
+.fab-wrap {
+  position: fixed;
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 非拖拽状态下启用过渡，吸附边缘时有平滑动画 */
+.fab-anim {
+  transition: left 0.22s ease, top 0.22s ease;
+}
+
+.fab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 241, 0.98), rgba(244, 236, 222, 0.98));
+  border: 1rpx solid var(--line);
+  box-shadow: 0 12rpx 32rpx rgba(64, 46, 23, 0.16);
+  color: var(--ink);
+}
+
+.fab-active {
+  background: var(--accent);
+  color: #f7f0e4;
+  border-color: var(--accent);
+  box-shadow: 0 14rpx 30rpx rgba(44, 47, 34, 0.24);
+}
+
+.fab-hover {
+  opacity: 0.82;
+}
+
+.fab-glyph {
+  font-size: 34rpx;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.fab-size {
+  margin-top: 2rpx;
+  font-size: 18rpx;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.fab-active .fab-size {
+  color: rgba(247, 240, 228, 0.75);
+}
+
+/* 展开面板：垂直排列在按钮上方（绝对定位，不占文档流） */
+.fab-panel {
+  position: absolute;
+  bottom: calc(100% + 16rpx);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  opacity: 0;
+  transform: translateX(-50%) translateY(16rpx) scale(0.9);
+  transform-origin: bottom center;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.fab-panel-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.fab-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(255, 250, 241, 0.97);
+  border: 1rpx solid var(--line);
+  box-shadow: 0 10rpx 26rpx rgba(64, 46, 23, 0.12);
+  color: var(--ink);
+}
+
+.fab-action-hover {
+  opacity: 0.78;
+}
+
+.fab-action-disabled {
+  opacity: 0.38;
+}
+
+.fab-action-glyph {
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--warm-deep);
+}
+
+.fab-glyph-up {
+  font-size: 36rpx;
+}
+
+.fab-glyph-down {
+  font-size: 26rpx;
+}
+
+.fab-glyph-reset {
+  font-size: 30rpx;
+  color: var(--muted);
+}
+
+.fab-action-label {
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+/* 长按提示气泡 */
+.fab-tip {
+  position: absolute;
+  bottom: 112rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 12rpx 20rpx;
+  border-radius: 14rpx;
+  background: rgba(47, 49, 40, 0.92);
+  color: #f7f0e4;
+  font-size: 20rpx;
+  line-height: 1.4;
+  box-shadow: 0 8rpx 20rpx rgba(44, 47, 34, 0.2);
+}

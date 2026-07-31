@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/result/result",
+    "pages/my/my"
+  ],
+  "window": {
+    "navigationBarTitleText": "\u54f2\u5b66\u6897",
+    "navigationBarBackgroundColor": "#f6f0e4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#e6dcc8"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7f7362",
+    "selectedColor": "#28342f",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "\u6307\u5f15"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "\u6458\u5f55"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

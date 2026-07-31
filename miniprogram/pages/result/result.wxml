@@ -1,0 +1,72 @@
+<view class="page-pad result-page page-bottom-space {{fontClass}}">
+
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="loading-text">正在为你找一点启示…</view>
+  </view>
+
+  <block wx:if="{{!loading && guide}}">
+    <view class="intro">
+      <view class="section-label">TODAY'S NOTE</view>
+      <view class="summary">{{stateName}} / {{needName}}</view>
+    </view>
+
+    <view class="quote-card paper-card">
+      <view class="quote-badge">今日摘句</view>
+      <view class="quote-mark">"</view>
+      <view class="quote-text">{{guide.quote}}</view>
+      <view class="quote-meta">
+        <view class="quote-author">{{guide.author}}</view>
+        <view class="quote-title">{{guide.title}}</view>
+      </view>
+    </view>
+
+    <view class="window-card paper-card">
+      <view class="window-label">把视线放远一点</view>
+      <view class="window-copy">{{guide.window}}</view>
+    </view>
+
+    <view class="body-card paper-card">
+      <view class="body-block">
+        <view class="body-index">01</view>
+        <view class="body-content">
+          <view class="body-title">换个角度看看</view>
+          <view class="body-copy">{{guide.insight}}</view>
+        </view>
+      </view>
+
+      <view class="body-block action-block">
+        <view class="body-index">02</view>
+        <view class="body-content">
+          <view class="body-title">今天先做这一点</view>
+          <view class="body-copy">{{guide.action}}</view>
+        </view>
+      </view>
+
+      <view class="mantra-box">
+        <view class="body-title">留一句给自己</view>
+        <view class="mantra">{{guide.mantra}}</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="action-btn ghost" hover-class="ghost-hover" bindtap="refreshGuide">再换一句</button>
+      <button class="action-btn solid" hover-class="btn-primary-hover" bindtap="handleFavorite">{{favorited ? '移出摘录' : '加入摘录'}}</button>
+    </view>
+
+    <view class="more" wx:if="{{alternatives.length}}">
+      <view class="more-title">如果还想再看远一点</view>
+      <view class="more-list">
+        <view class="more-item paper-card" wx:for="{{alternatives}}" wx:key="_id">
+          <view class="more-quote">{{item.quote}}</view>
+          <view class="more-author">{{item.author}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ending-note">世界不会因为你今天累一点，就失去它本来的光。</view>
+
+    <button class="back-btn" hover-class="back-btn-hover" bindtap="goBack">重新选择状态</button>
+  </block>
+
+  <font-fab bind:change="onFontChange" />
+</view>

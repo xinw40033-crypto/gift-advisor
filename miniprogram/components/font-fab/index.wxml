@@ -1,0 +1,38 @@
+<view
+  class="fab-wrap {{dragging ? '' : 'fab-anim'}}"
+  style="left: {{x}}px; top: {{y}}px;"
+  bindtouchstart="onTouchStart"
+  catchtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd"
+  bindtouchcancel="onTouchEnd"
+>
+  <view class="fab-panel {{expanded ? 'fab-panel-open' : ''}}">
+    <view
+      class="fab-action {{canIncrease ? '' : 'fab-action-disabled'}}"
+      hover-class="fab-action-hover"
+      catchtap="increase"
+    >
+      <text class="fab-action-glyph fab-glyph-up">A</text>
+      <text class="fab-action-label">增大</text>
+    </view>
+    <view
+      class="fab-action {{canDecrease ? '' : 'fab-action-disabled'}}"
+      hover-class="fab-action-hover"
+      catchtap="decrease"
+    >
+      <text class="fab-action-glyph fab-glyph-down">A</text>
+      <text class="fab-action-label">减小</text>
+    </view>
+    <view class="fab-action" hover-class="fab-action-hover" catchtap="reset">
+      <text class="fab-action-glyph fab-glyph-reset">A</text>
+      <text class="fab-action-label">重置</text>
+    </view>
+  </view>
+
+  <view class="fab {{expanded ? 'fab-active' : ''}}" hover-class="fab-hover" bindlongpress="showTip">
+    <text class="fab-glyph">文</text>
+    <text class="fab-size">{{sizeName}}</text>
+  </view>
+
+  <view class="fab-tip" wx:if="{{tipVisible}}">调整字体大小，可拖拽移动</view>
+</view>

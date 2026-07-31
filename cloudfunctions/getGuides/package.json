@@ -1,0 +1,9 @@
+{
+  "name": "getGuides",
+  "version": "1.0.0",
+  "description": "按状态+需求查询启示条目，匹配不足时自动放宽兜底",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

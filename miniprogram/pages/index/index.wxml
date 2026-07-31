@@ -1,0 +1,70 @@
+<view class="page-pad home-screen {{fontClass}}">
+  <view class="hero paper-card">
+    <view class="section-label">PHILOSOPHY MEMO</view>
+    <view class="hero-title">不是劝你想开，是陪你看远一点</view>
+    <view class="hero-sub">当压力太满，人会把眼前这点事，当成整个世界。这里想做的，是借一点哲学视角，帮你把心里的空间重新打开。</view>
+  </view>
+
+  <view class="composer paper-card">
+    <view class="picker-block">
+      <view class="picker-top">
+        <view>
+          <view class="section-kicker">STEP 1</view>
+          <view class="section-title">你现在更像哪种状态</view>
+        </view>
+        <view class="section-help">先定位当下</view>
+      </view>
+      <view class="chip-row state-grid">
+        <view
+          wx:for="{{states}}"
+          wx:key="key"
+          class="chip-btn state-pill {{state === item.key ? 'chip-btn-active' : ''}}"
+          hover-class="chip-btn-hover"
+          data-key="{{item.key}}"
+          bindtap="selectState"
+        >
+          <view class="chip-title">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="selection-note">{{stateHint}}</view>
+    </view>
+
+    <view class="inline-divider"></view>
+
+    <view class="picker-block">
+      <view class="picker-top">
+        <view>
+          <view class="section-kicker">STEP 2</view>
+          <view class="section-title">你此刻更需要什么</view>
+        </view>
+        <view class="section-help">再选一个方向</view>
+      </view>
+      <view class="chip-row need-grid">
+        <view
+          wx:for="{{needs}}"
+          wx:key="key"
+          class="chip-btn need-pill {{need === item.key ? 'chip-btn-active' : ''}}"
+          hover-class="chip-btn-hover"
+          data-key="{{item.key}}"
+          bindtap="selectNeed"
+        >
+          <view class="chip-title">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="selection-note">{{needPrompt}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-ribbon">
+    <view class="preview preview-ribbon paper-card">
+      <view class="preview-text">不硬讲道理，只帮你把心里的空间重新打开一点。</view>
+    </view>
+  </view>
+
+  <view class="action-zone">
+    <button class="btn-primary gen-btn" hover-class="btn-primary-hover" bindtap="generate">给我一点启示</button>
+    <view class="tip">视野一宽，心就没那么容易被困住。</view>
+  </view>
+
+  <font-fab bind:change="onFontChange" />
+</view>

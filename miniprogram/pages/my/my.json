@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "\u6211\u7684\u6458\u5f55",
+  "usingComponents": {
+    "font-fab": "/components/font-fab/index"
+  }
+}
